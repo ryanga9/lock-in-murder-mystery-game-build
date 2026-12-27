@@ -1,6 +1,6 @@
 import "server-only";
 import type { GameState, Phase, Room, StoredPlayer } from "./types";
-import { getScenario } from "./scenarios";
+import { getScenario, listScenarios } from "./scenarios";
 
 // The rules of Lock-in as pure functions over a Room. Every function mutates
 // the room it is given (callers pass a private copy) and takes `now` so that
@@ -301,6 +301,18 @@ export function toLobby(room: Room, actorId: string) {
   room.game = null;
   room.phase = "lobby";
   room.deadline = null;
+}
+
+/** The host picks the case, in the lobby only. */
+export function setScenario(room: Room, actorId: string, scenarioId: string) {
+  requireHost(room, actorId);
+  if (room.phase !== "lobby") throw new GameError("wrong-phase", "The case can only be changed in the lobby.", 409);
+  if (!listScenarios().some((s) => s.id === scenarioId)) throw new GameError("bad-request", "Unknown case.");
+  const next = getScenario(scenarioId);
+  if (room.players.length > next.maxPlayers) {
+    throw new GameError("too-many", `That case seats at most ${next.maxPlayers}.`);
+  }
+  room.scenarioId = scenarioId;
 }
 
 /** Take over hosting when the host has been away for a while. */

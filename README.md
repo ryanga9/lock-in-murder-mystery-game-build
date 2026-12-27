@@ -4,7 +4,7 @@
 
 An original social-deduction murder mystery for 5–14 people in one room. Talk
 happens out loud; phones deliver each player's character, secret and evidence.
-A round takes 15–20 minutes (nearer 25 with a full table of 14). First case: **The Last Toast at Blackwood Lodge**.
+A round takes 15–20 minutes (nearer 25 with a full table of 14). Two cases ship: **The Last Toast at Blackwood Lodge** and **Curtain Down at the Orpheum**. The host picks one in the lobby.
 
 Rules as shipped are at `/rules` (source: `src/app/rules/page.tsx`).
 
@@ -60,7 +60,7 @@ lines are only sent at the reveal.
 
 ## Known limits
 
-- One case with one fixed solution. A group can play it once.
+- Each case has one fixed solution. A group can play each case once.
 - A dead phone can't be skipped during Evidence, the Seal or a vote; the table
   waits for that step's timer (90, 40 and 60 seconds). Its first card is sealed
   automatically.
@@ -89,9 +89,9 @@ A player's identity is a random secret generated in their browser and kept in
 `localStorage`; the server stores only its SHA-256. The room code grants nothing
 except the right to take an empty seat in the lobby.
 
-## Adding a second mystery
+## Adding another mystery
 
-1. Copy `src/game/scenarios/blackwood.ts` to a new file and rewrite the content.
+1. Copy `src/game/scenarios/orpheum.ts` (the second case, added exactly this way) to a new file and rewrite the content. Give each character a look in `src/components/Portrait.tsx` under the same id.
    The shape is defined in `src/game/scenarios/types.ts`: characters (the first
    `minPlayers` are the core cast), cards, a `deals` table for every supported
    player count, the culprit's private brief, and the `solution` shown at the

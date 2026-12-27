@@ -85,6 +85,12 @@ const dup = await fetch(`${BASE}/api/rooms/${code}/join`, {
 }).then((r) => r.json());
 check(dup.players.length === N && dup.youId, "re-joining with the same session returns the same seat (no duplicate)");
 
+if (process.env.CASE) {
+  // Host picks another case in the lobby; every phone should follow.
+  await host.page.getByRole("radio", { name: process.env.CASE }).click();
+  await seats[1].page.getByRole("heading", { name: process.env.CASE }).waitFor();
+  check(true, `host switched the case to "${process.env.CASE}" and guests see it`);
+}
 await host.page.getByRole("button", { name: /Start the game/ }).dblclick();
 for (const s of seats) await phase(s.page, "Briefing");
 check(true, "double-tapped Start; everyone reached Briefing");

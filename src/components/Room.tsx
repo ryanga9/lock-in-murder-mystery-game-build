@@ -325,6 +325,22 @@ function Lobby({ view, act, busy }: Ctx) {
 
       <section className="card stack">
         <span className="eyebrow">Tonight&rsquo;s case</span>
+        {isHost && view.cases.length > 1 && (
+          <div className="case-picker" role="radiogroup" aria-label="Choose the case">
+            {view.cases.map((c) => (
+              <button
+                key={c.id}
+                role="radio"
+                aria-checked={c.id === view.scenario.id}
+                className={`case-option${c.id === view.scenario.id ? " on" : ""}`}
+                disabled={busy}
+                onClick={() => c.id !== view.scenario.id && act("scenario", { scenarioId: c.id })}
+              >
+                {c.title}
+              </button>
+            ))}
+          </div>
+        )}
         <h2>{view.scenario.title}</h2>
         <p className="muted">{view.scenario.teaser}</p>
         <p className="notice small">{view.scenario.spoilerNote}</p>
@@ -884,7 +900,7 @@ function RevealCurtain({ view, onDone }: { view: RoomView; onDone: () => void })
         animate={{ opacity: [0, 1, 1, 0] }}
         transition={{ delay: 1.5, duration: 1.6, times: [0, 0.2, 0.8, 1] }}
       >
-        But who really dosed the glass&hellip;?
+        But who really did it&hellip;?
       </motion.span>
       <motion.span
         className="curtain-face"
@@ -1149,7 +1165,7 @@ export function Room() {
     return (
       <main className="wrap">
         <p className="muted center" style={{ marginTop: 80 }}>
-          {offline ? "Can't reach the lodge. Retrying…" : "Finding your seat…"}
+          {offline ? "Can't reach the room. Retrying…" : "Finding your seat…"}
         </p>
       </main>
     );

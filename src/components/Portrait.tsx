@@ -35,6 +35,21 @@ const LOOKS: Record<string, Look> = {
   vale: { bg: ["#1f4d33", "#0e1a13"], skin: "#9c6a45", hair: "long", hairColor: "#1e1a18", outfit: "shawl", cloth: "#2f7d57", accent: "#e88fb0", props: ["hairflower"] },
   ferris: { bg: ["#3b3f52", "#14151c"], skin: "#f2d2b6", hair: "sidepart", hairColor: "#6b4a2e", outfit: "vest", cloth: "#7b6a45", accent: "#2b3a67", props: ["glasses", "bowtie"] },
   ashby: { bg: ["#24456b", "#0e1622"], skin: "#8a5a3c", hair: "curly", hairColor: "#231a15", outfit: "denim", cloth: "#4b6f9c", accent: "#eba63f", props: ["camera"] },
+  // Curtain Down at the Orpheum
+  hugo: { bg: ["#1f3d2a", "#0e1711"], skin: "#e8bf9a", hair: "sweep", hairColor: "#3a3a3f", outfit: "turtleneck", cloth: "#17151c", accent: "#2f9e5b", props: ["glasses", "pencil", "moustache"] },
+  tabby: { bg: ["#5a2a4a", "#1b0f18"], skin: "#f3d3b8", hair: "bob", hairColor: "#1e1a18", outfit: "shawl", cloth: "#b0457e", accent: "#f2d16b", props: ["hairflower"] },
+  dorian: { bg: ["#4a3a1c", "#19140c"], skin: "#d9a57c", hair: "slick", hairColor: "#17120f", outfit: "tux", cloth: "#f1ede2", accent: "#17151c", props: ["bowtie", "flower", "moustache"] },
+  pearl: { bg: ["#44405a", "#15141d"], skin: "#b98360", hair: "bun", hairColor: "#8e8a92", outfit: "vest", cloth: "#5b4a7a", accent: "#e8c46a", props: ["halfmoon"] },
+  felix: { bg: ["#23323f", "#0e1419"], skin: "#f0c8a4", hair: "short", hairColor: "#7a4a22", hat: "flatcap", hatColor: "#2b3440", outfit: "denim", cloth: "#2b3440", accent: "#eba63f", props: ["pencil", "key"] },
+  gideon: { bg: ["#4d2020", "#180c0c"], skin: "#ecd0b6", hair: "bald", hairColor: "#b9b9b9", outfit: "suit", cloth: "#2a2a30", accent: "#a32828", props: ["glasses", "bowtie", "square"] },
+  sol: { bg: ["#1f4d33", "#0e1a13"], skin: "#8a5a3c", hair: "curly", hairColor: "#cfcfcf", outfit: "overalls", cloth: "#6b6f52", accent: "#2f9e5b", props: ["beard"] },
+  winnie: { bg: ["#5c1f3a", "#1a0c13"], skin: "#f2d2b6", hair: "curly", hairColor: "#c9a36b", outfit: "uniform", cloth: "#8c1d40", accent: "#e8c46a", props: ["glasses"] },
+  tull: { bg: ["#3d4046", "#15161a"], skin: "#d6a27d", hair: "short", hairColor: "#dcdcdc", hat: "bellhop", hatColor: "#2b3a67", outfit: "uniform", cloth: "#2b3a67", accent: "#e8c46a", props: ["moustache"] },
+  celeste: { bg: ["#5a4a12", "#1a160a"], skin: "#f4d6bf", hair: "long", hairColor: "#d9b24a", outfit: "shawl", cloth: "#c9972b", accent: "#d7263d", props: ["hairflower", "shades"] },
+  pryce: { bg: ["#14504f", "#0c1b1b"], skin: "#f0b898", hair: "bald", hairColor: "#6b4a2e", outfit: "suit", cloth: "#7a5a2a", accent: "#d7263d", props: ["tie", "square", "pipe", "moustache"] },
+  nell: { bg: ["#24456b", "#0e1622"], skin: "#c98f68", hair: "tousled", hairColor: "#2b1c14", outfit: "denim", cloth: "#3d5a80", accent: "#eba63f", props: ["pencil"] },
+  pym: { bg: ["#3a2a52", "#15101d"], skin: "#e3b693", hair: "sidepart", hairColor: "#e8e8e8", outfit: "tux", cloth: "#17151c", accent: "#f3e6cf", props: ["halfmoon", "bowtie", "stethoscope", "beard"] },
+  rosie: { bg: ["#1d4a57", "#0c181c"], skin: "#f1cfae", hair: "long", hairColor: "#9a4a22", outfit: "turtleneck", cloth: "#2d7f82", accent: "#f2d16b", props: [] },
 };
 
 export const PORTRAIT_IDS = Object.keys(LOOKS);

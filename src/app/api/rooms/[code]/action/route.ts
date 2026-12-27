@@ -1,6 +1,7 @@
 import {
   GameError,
   claimHost,
+  setScenario,
   extend,
   findByToken,
   ready,
@@ -69,6 +70,9 @@ export async function POST(request: Request, ctx: { params: Promise<{ code: stri
           break;
         case "lobby":
           toLobby(room, me.id);
+          break;
+        case "scenario":
+          setScenario(room, me.id, str(body.scenarioId));
           break;
         case "claim-host":
           claimHost(room, me.id, now);

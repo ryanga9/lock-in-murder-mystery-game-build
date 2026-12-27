@@ -1,6 +1,6 @@
 import "server-only";
 import type { CardView, GameState, Room, RoomView } from "./types";
-import { getScenario } from "./scenarios";
+import { getScenario, listScenarios } from "./scenarios";
 import type { Scenario } from "./scenarios/types";
 import { AWAY_MS, HOST_CLAIM_MS, MAX_EXTENSIONS, culpritPlayerId } from "./engine";
 
@@ -53,6 +53,7 @@ export function viewFor(room: Room, viewerId: string | null, now: number): RoomV
     joinable: room.phase === "lobby" && room.players.length < scenario.maxPlayers,
     hostAway: !host || now - host.lastSeen >= HOST_CLAIM_MS,
     extensionsLeft: game ? MAX_EXTENSIONS - game.extensionsUsed : MAX_EXTENSIONS,
+    cases: listScenarios().map((s) => ({ id: s.id, title: s.title, teaser: s.teaser })),
     scenario: {
       id: scenario.id,
       title: scenario.title,

@@ -166,6 +166,8 @@ export interface RoomView {
     minPlayers: number;
     maxPlayers: number;
   };
+  /** Every case on offer, for the host's picker in the lobby. Public facts only. */
+  cases: { id: string; title: string; teaser: string }[];
   players: PlayerView[];
   /** Lines for the narrator to read aloud at this moment. Seated players only. */
   narration?: string[];

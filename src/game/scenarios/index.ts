@@ -1,10 +1,12 @@
 import "server-only";
 import type { Scenario } from "./types";
 import { blackwood } from "./blackwood";
+import { orpheum } from "./orpheum";
 
 // Register additional cases here. Nothing else in the engine needs to change.
 const SCENARIOS: Record<string, Scenario> = {
   [blackwood.id]: blackwood,
+  [orpheum.id]: orpheum,
 };
 
 export const DEFAULT_SCENARIO_ID = blackwood.id;

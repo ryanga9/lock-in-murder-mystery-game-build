@@ -268,3 +268,9 @@ html, body { overflow-x: clip; }
 .narrator-card { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px 16px; border-radius: 16px; border: 1px dashed var(--amber-deep); background: rgba(235, 166, 63, 0.08); color: var(--text); font: inherit; cursor: pointer; }
 .narrator-card .grow { display: flex; flex-direction: column; gap: 2px; }
 .narrator-card .big-icon { font-size: 1.6rem; }
+
+.case-picker { display: grid; gap: 8px; }
+.case-option { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+.case-option.on { border-color: var(--amber); color: var(--text); box-shadow: 0 0 0 3px rgba(235, 166, 63, 0.18); }
+.case-option.on::before { content: "● "; color: var(--amber); }
+.marquee-track.reverse { animation-direction: reverse; }

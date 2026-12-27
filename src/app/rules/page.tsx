@@ -91,8 +91,8 @@ export default function Rules() {
           New players can only join between rounds.
         </p>
         <p className="notice small">
-          Blackwood Lodge has one solution. Once someone has seen the reveal, they know the answer, so save it for
-          people who haven&rsquo;t.
+          Each case has one solution. Once someone has seen a case&rsquo;s reveal, they know its answer, so save
+          that case for people who haven&rsquo;t. The host picks the case in the lobby.
         </p>
       </section>
 
