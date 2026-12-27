@@ -24,10 +24,11 @@ test("host can switch the case in the lobby; nobody else can, and not mid-round"
   assert.equal(r.scenarioId, "orpheum");
 });
 
+for (const s of [getScenario("orpheum"), getScenario("aurora")]) {
 for (const n of [5, 9, 14]) {
-  test(`orpheum @${n}: before the reveal no view carries the solution or another player's secrets`, () => {
+  test(`${s.id} @${n}: before the reveal no view carries the solution or another player's secrets`, () => {
     const r = room(n);
-    setScenario(r, "p0", "orpheum");
+    setScenario(r, "p0", s.id);
     start(r, "p0", T0, seeded(n));
     tick(r, T0);
     const game = r.game!;
@@ -47,8 +48,10 @@ for (const n of [5, 9, 14]) {
   });
 }
 
-test("orpheum: every lead and clearing text refers to cards that exist, and public text never names the culprit as guilty", () => {
+test(`${s.id}: proof and clearing cards exist, and public text never names the culprit`, () => {
   for (const line of [...s.solution.proof, ...s.solution.cleared]) for (const id of line.cardIds) assert.ok(s.cards[id], id);
   const publicText = [...s.opening, s.keyQuestion, s.teaser, ...s.timeline.map((t) => t.text)].join(" ");
-  assert.ok(!publicText.includes("Marchetti") && !publicText.includes("Hugo"));
+  const culprit = s.characters.find((c) => c.id === s.solution.culpritId)!;
+  for (const part of culprit.name.split(" ")) assert.ok(!publicText.includes(part), part);
 });
+}

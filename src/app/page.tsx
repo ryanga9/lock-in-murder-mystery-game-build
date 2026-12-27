@@ -41,7 +41,7 @@ export default function Home() {
         </section>
       ))}
       <section className="card stack">
-        <p className="small muted center">Two cases. Fourteen suspects each. The host picks the case in the lobby.</p>
+        <p className="small muted center">{cases.length} cases. Fourteen suspects each. The host picks the case in the lobby.</p>
         <p className="small muted">5–14 players · one room · about 15–25 minutes · everyone needs a phone</p>
         <Link className="btn ghost" href="/rules">
           How to play

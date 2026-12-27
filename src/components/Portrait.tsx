@@ -50,6 +50,21 @@ const LOOKS: Record<string, Look> = {
   nell: { bg: ["#24456b", "#0e1622"], skin: "#c98f68", hair: "tousled", hairColor: "#2b1c14", outfit: "denim", cloth: "#3d5a80", accent: "#eba63f", props: ["pencil"] },
   pym: { bg: ["#3a2a52", "#15101d"], skin: "#e3b693", hair: "sidepart", hairColor: "#e8e8e8", outfit: "tux", cloth: "#17151c", accent: "#f3e6cf", props: ["halfmoon", "bowtie", "stethoscope", "beard"] },
   rosie: { bg: ["#1d4a57", "#0c181c"], skin: "#f1cfae", hair: "long", hairColor: "#9a4a22", outfit: "turtleneck", cloth: "#2d7f82", accent: "#f2d16b", props: [] },
+  // Last Stop on the Aurora Express
+  wickes: { bg: ["#4a3a1c", "#19140c"], skin: "#e3b693", hair: "sidepart", hairColor: "#9a9a9a", outfit: "vest", cloth: "#5a4632", accent: "#e8c46a", props: ["halfmoon", "tie", "key"] },
+  beatrix: { bg: ["#3a2a52", "#15101d"], skin: "#f2d2b6", hair: "bun", hairColor: "#6b4a2e", outfit: "shawl", cloth: "#4a3a7a", accent: "#d9b24a", props: ["hairflower"] },
+  pell: { bg: ["#1f4a4c", "#101c1d"], skin: "#c98f68", hair: "bob", hairColor: "#2b211a", hat: "visor", hatColor: "#f4efe4", outfit: "chef", cloth: "#f4efe4", accent: "#2d7f82", props: ["stethoscope"] },
+  tilly: { bg: ["#5c4a12", "#1c180c"], skin: "#f1cfae", hair: "tousled", hairColor: "#c2571f", outfit: "overalls", cloth: "#6b5a3a", accent: "#c9972b", props: ["pencil", "key"] },
+  brandt: { bg: ["#1d3557", "#0f1622"], skin: "#d6a27d", hair: "short", hairColor: "#3b2a1e", hat: "captain", hatColor: "#16233b", outfit: "uniform", cloth: "#1b2c4a", accent: "#e8c46a", props: ["moustache"] },
+  zora: { bg: ["#5a2230", "#1d1216"], skin: "#a9714d", hair: "long", hairColor: "#17120f", outfit: "shawl", cloth: "#8c1d40", accent: "#e8c46a", props: ["hairflower"] },
+  quince: { bg: ["#4d2020", "#180c0c"], skin: "#f0b898", hair: "bald", hairColor: "#e8e8e8", outfit: "peacoat", cloth: "#7a1f2b", accent: "#e8c46a", props: ["moustache", "pipe"] },
+  merriweather: { bg: ["#14504f", "#0c1b1b"], skin: "#8a5a3c", hair: "curly", hairColor: "#231a15", outfit: "turtleneck", cloth: "#d7263d", accent: "#f2d16b", props: ["glasses"] },
+  nutt: { bg: ["#3d4046", "#15161a"], skin: "#f0c8a4", hair: "short", hairColor: "#9a4a22", hat: "bellhop", hatColor: "#2f5a3a", outfit: "uniform", cloth: "#2f5a3a", accent: "#e8c46a", props: [] },
+  lowe: { bg: ["#24456b", "#0e1622"], skin: "#f3d3b8", hair: "tousled", hairColor: "#d9b24a", outfit: "denim", cloth: "#b5523a", accent: "#f3e6cf", props: ["loosebow"] },
+  volkova: { bg: ["#2a2a3f", "#0f0f17"], skin: "#ecd0b6", hair: "bun", hairColor: "#e8e8e8", outfit: "coat", cloth: "#17151c", accent: "#b0457e", props: ["shades", "hairflower"] },
+  crowe: { bg: ["#2f4a2a", "#121b10"], skin: "#7a4a30", hair: "short", hairColor: "#cfcfcf", outfit: "turtleneck", cloth: "#17151c", accent: "#f4efe4", props: ["glasses"] },
+  lind: { bg: ["#1f4d4a", "#0e1a19"], skin: "#e8bf9a", hair: "sweep", hairColor: "#17120f", outfit: "coat", cloth: "#e9e4d8", accent: "#a32828", props: ["stethoscope", "halfmoon"] },
+  hooke: { bg: ["#3b3f52", "#14151c"], skin: "#d9a57c", hair: "slick", hairColor: "#2b211a", outfit: "suit", cloth: "#1f2330", accent: "#2f9e5b", props: ["shades", "tie", "square"] },
 };
 
 export const PORTRAIT_IDS = Object.keys(LOOKS);
