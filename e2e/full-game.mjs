@@ -18,7 +18,9 @@ const check = (ok, msg) => {
 };
 const shot = async (page, name) => SHOTS && page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true });
 
-const browser = await chromium.launch();
+// Behind an outbound proxy (CI sandboxes), route the browsers through it.
+const proxy = !BASE.includes("localhost") && process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined;
+const browser = await chromium.launch({ proxy });
 const seats = [];
 for (let i = 0; i < N; i++) {
   const context = await browser.newContext({ ...devices["iPhone 13"] });
