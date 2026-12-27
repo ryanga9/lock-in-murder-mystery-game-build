@@ -61,6 +61,23 @@ export interface Scenario {
   accusationPrompt: string;
   opening: string[];
   timeline: TimelineEntry[];
+  /**
+   * Read aloud by the narrator. Public text only: every phone at the table
+   * hears it. Nothing here may hint at the solution; the reveal lines are
+   * sent only once the reveal has begun.
+   */
+  narration: {
+    lobby: string[];
+    briefing: string[];
+    interviews: string[];
+    evidence: string[];
+    seal: string[];
+    discussion: string[];
+    vote: string[];
+    runoff: string[];
+    revealCaught: string[];
+    revealEscaped: string[];
+  };
   /** The public deduction that frames the whole case. */
   keyQuestion: string;
   /** Seat order. The first `minPlayers` are the core cast. */

@@ -167,6 +167,8 @@ export interface RoomView {
     maxPlayers: number;
   };
   players: PlayerView[];
+  /** Lines for the narrator to read aloud at this moment. Seated players only. */
+  narration?: string[];
   /** Present once a round has started, for seated players only. */
   caseFile?: {
     victim: string;

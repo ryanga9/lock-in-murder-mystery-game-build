@@ -50,6 +50,14 @@ to memory, because memory is not shared between function instances.
 against a local `redis-server` and race players across two server instances;
 see the comments at the top of each.
 
+## Narrator
+
+One phone can read the game aloud: tap the speaker in the top bar (or the card
+in the lobby). It uses the phone's built-in voice through the browser's speech
+API, so there are no audio files and nothing to host. The lines live in each
+scenario's `narration` block and are sent by the server per phase; the reveal
+lines are only sent at the reveal.
+
 ## Known limits
 
 - One case with one fixed solution. A group can play it once.

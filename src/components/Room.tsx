@@ -7,6 +7,7 @@ import { ApiError, api, saveName, savedName, sessionIsPersistent } from "@/lib/c
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Seal } from "./Art";
 import { Portrait } from "./Portrait";
+import { useNarrator } from "@/lib/narrator";
 
 const POLL_MS = 1500;
 /** Nothing is on a clock in the lobby or at the reveal, so poll gently there. */
@@ -1007,6 +1008,18 @@ export function Room() {
   const [wasSeated, setWasSeated] = useState(false);
   const [splash, setSplash] = useState<Phase | null>(null);
   const [curtain, setCurtain] = useState(false);
+  const narrator = useNarrator(view ? `${view.code}:${view.round}:${view.phase}` : "", view?.narration);
+  const narratorCue = narrator.cue;
+  const cueDeadline = view?.deadline ?? null;
+  const cuePhase = view?.phase;
+  useEffect(() => {
+    // A spoken nudge near the end of the two talking phases.
+    if (cueDeadline === null || (cuePhase !== "interviews" && cuePhase !== "discussion")) return;
+    const ms = cueDeadline - (Date.now() + offset) - 60_000;
+    if (ms <= 0) return;
+    const t = setTimeout(() => narratorCue("One minute left."), ms);
+    return () => clearTimeout(t);
+  }, [cueDeadline, cuePhase, offset, narratorCue]);
 
   const accept = useCallback((v: RoomView) => {
     const prev = latest.current;
@@ -1211,6 +1224,16 @@ export function Room() {
             <div className="eyebrow">Room {view.code}</div>
             <div className="phase-name">{phaseName(view.phase)}</div>
           </div>
+          {narrator.supported && view.youId && (
+            <button
+              className={`narrator-btn${narrator.on ? " on" : ""}`}
+              aria-pressed={narrator.on}
+              aria-label={narrator.on ? "Narrator on. Tap to turn off" : "Narrator off. Tap to turn on"}
+              onClick={() => (narrator.on ? narrator.turnOff() : narrator.turnOn())}
+            >
+              {narrator.on ? "🔊" : "🔇"}
+            </button>
+          )}
           <Timer deadline={view.deadline} offset={offset} />
         </div>
         {inGame && (
@@ -1223,6 +1246,22 @@ export function Room() {
       </header>
 
       <main className="wrap stack">
+        {narrator.supported && view.youId && !narrator.on && (narrator.needsTap || view.phase === "lobby") && (
+          <button className="narrator-card" onClick={narrator.turnOn}>
+            <span className="big-icon" aria-hidden="true">🔊</span>
+            <span className="grow">
+              <strong>{narrator.needsTap ? "Tap to bring the narrator back" : "Turn on the narrator"}</strong>
+              <span className="small muted">
+                A voice tells the story and says what to do at each step. Use one phone only, volume up, silent switch off.
+              </span>
+            </span>
+          </button>
+        )}
+        {narrator.on && view.narration && (
+          <button className="btn ghost compact" style={{ alignSelf: "flex-start" }} onClick={narrator.replay}>
+            🔁 Hear that again
+          </button>
+        )}
         {offline && <p className="notice small">Connection lost. Retrying… the game clock is still running.</p>}
         {!sessionIsPersistent() && (
           <p className="notice small">

@@ -193,3 +193,20 @@ test("the reveal shows the culprit, the proof and every vote to seated players o
   assert.equal(view.reveal!.cleared.length, 6);
   assert.equal(viewFor(room, null, T0).reveal, undefined);
 });
+
+test("narration: public lines name no suspect, and reveal lines arrive only at the reveal", () => {
+  const { revealCaught, revealEscaped, ...publicLines } = scenario.narration;
+  const spoken = Object.values(publicLines).flat().join(" ");
+  for (const c of scenario.characters) {
+    for (const word of c.name.split(" ").filter((w) => w.length > 3 && !scenario.title.includes(w))) {
+      assert.ok(!spoken.includes(word), `narration names ${c.name}`);
+    }
+  }
+  const room = started(5);
+  const [a] = ids(room);
+  const v = viewFor(room, a, T0);
+  assert.deepEqual(v.narration, scenario.narration.briefing);
+  const body = JSON.stringify(v);
+  for (const line of [...revealCaught, ...revealEscaped]) assert.ok(!body.includes(line));
+  assert.equal(viewFor(room, null, T0).narration, undefined);
+});

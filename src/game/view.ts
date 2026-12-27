@@ -73,7 +73,12 @@ export function viewFor(room: Room, viewerId: string | null, now: number): RoomV
   };
 
   // Anyone who is not seated gets the lobby roster and nothing else.
-  if (!you || !game) return view;
+  if (!you) return view;
+  if (!game) {
+    view.narration = scenario.narration.lobby;
+    return view;
+  }
+  if (room.phase !== "reveal" && room.phase !== "lobby") view.narration = scenario.narration[room.phase];
 
   const characterOf = (pid: string) =>
     scenario.characters.find((c) => c.id === game.assignments[pid])!;
@@ -177,6 +182,14 @@ export function viewFor(room: Room, viewerId: string | null, now: number): RoomV
       burnedPlayerId: burnedId,
       burnedCard: typeof burnedCardId === "string" ? cardView(scenario, burnedCardId) : null,
     };
+    const culprit = scenario.characters.find((c) => c.id === scenario.solution.culpritId)!;
+    const culpritPlayer = room.players.find((p) => p.id === view.reveal!.culpritPlayerId);
+    const lines = game.result.outcome === "investigators" ? scenario.narration.revealCaught : scenario.narration.revealEscaped;
+    view.narration = [
+      ...lines.map((l) => l.replace("{culprit}", culprit.name).replace("{player}", culpritPlayer?.name ?? "someone")),
+      scenario.solution.motive,
+      scenario.solution.epilogue,
+    ];
   }
 
   return view;

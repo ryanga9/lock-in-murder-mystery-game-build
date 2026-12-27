@@ -579,6 +579,52 @@ export const blackwood: Scenario = {
     ...largeTableDeals(),
   },
 
+  narration: {
+    lobby: [
+      "Welcome to Blackwood Lodge.",
+      "Tonight, one of you has done something terrible, and the rest of you have one evening to work out who.",
+      "Everyone needs their own phone. When the whole party has arrived, the host will start the game.",
+    ],
+    briefing: [
+      "The storm took the bridge at eight o'clock. Nobody is leaving Blackwood Lodge tonight.",
+      "Augustus Blackwood, Gus to his friends, promised an announcement worth the trip at the ten o'clock toast.",
+      "He never made it. At five past ten, Gus was found in his study armchair, peaceful, and quite dead. Someone had slipped sleeping drops into his plum brandy.",
+      "The glass was dosed while the lights were out, between nine twenty and nine thirty. One of you did it.",
+      "Now, quietly. Read the case on your screen. Then open your secret card. Keep it to yourself.",
+      "When you know who you are, and what you are hiding, tap Ready.",
+    ],
+    interviews: [
+      "Phones down. Eyes up.",
+      "Go around the table. Introduce yourself in character, and say where you were when the lights went out.",
+      "Then question each other. Innocent guests must tell the truth about what they saw, though they may be shy about their own secrets.",
+      "The culprit may lie about anything. Listen for the story that does not fit.",
+    ],
+    evidence: [
+      "Time for evidence.",
+      "Each of you holds three true facts. Choose one, and seal it in an envelope for the Evidence Board.",
+      "Choose carefully. You only get one.",
+    ],
+    seal: [
+      "The envelopes are sealed. Everyone, look at your screen.",
+      "Tap one envelope, or pass. Every phone looks the same, so nobody can tell what your tap does.",
+      "Somebody at this table is about to burn an envelope.",
+    ],
+    discussion: [
+      "The Evidence Board is open.",
+      "Read it together. Something may have been burned. Ask yourselves who would want it gone.",
+      "Agree on a suspect if you can. The vote is next.",
+    ],
+    vote: [
+      "Silence, please. It is time to accuse.",
+      "Who dosed the glass? Vote in secret. You cannot vote for yourself, and your vote locks the moment you cast it.",
+    ],
+    runoff: ["The table is split. It is a tie.", "Vote again, between the tied suspects only. Another tie, and the culprit walks free."],
+    revealCaught: ["The table has spoken. And the table was right.", "{culprit}, played by {player}, dosed the glass."],
+    revealEscaped: [
+      "The table has spoken. And the table was wrong.",
+      "The real culprit was {culprit}, played by {player}, who walks out of Blackwood Lodge a free soul.",
+    ],
+  },
   culpritBrief: {
     truth:
       "You did it. For six years you have skimmed from the lodge's accounts. Gus found your second set of books, locked them in his safe and meant to name you at the toast. When the lights went out you lit two candles, left one burning on the front desk, took the sleeping drops from Dr. Crane's bag in the cloakroom, and dosed the glass in the study. You were back at the radio by 9:34.",
