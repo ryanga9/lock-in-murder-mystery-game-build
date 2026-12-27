@@ -5,11 +5,18 @@
 // after a tap, so turning it on speaks straight away to unlock the voice.
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { score, type Mood } from "./score";
 
 const KEY = "lockin:narrator";
 
 export function narratorSupported(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+}
+
+function moodFor(key: string): Mood {
+  if (key.endsWith(":reveal")) return "finale";
+  if (/:(seal|vote|runoff|evidence)$/.test(key)) return "tense";
+  return "story";
 }
 
 function pickVoice(): SpeechSynthesisVoice | undefined {
@@ -22,18 +29,31 @@ function pickVoice(): SpeechSynthesisVoice | undefined {
   return voices.find((v) => v.lang === "en-GB") ?? voices[0];
 }
 
-function say(lines: string[], interrupt: boolean) {
+let speaking = 0;
+
+/** `music`: play the score under these lines and fade it when they end. */
+function say(lines: string[], interrupt: boolean, music?: Mood) {
   const synth = window.speechSynthesis;
   if (interrupt) synth.cancel();
   const voice = pickVoice();
-  for (const line of lines) {
+  const run = ++speaking;
+  if (music) score.start(music);
+  lines.forEach((line, i) => {
     const u = new SpeechSynthesisUtterance(line);
     if (voice) u.voice = voice;
     u.lang = voice?.lang ?? "en-GB";
     u.rate = 0.92;
     u.pitch = 0.9;
+    if (music && i === lines.length - 1) {
+      // Let the music hang for a moment after the last word, then fade.
+      const done = () => {
+        if (run === speaking) score.stop();
+      };
+      u.onend = done;
+      u.onerror = done;
+    }
     synth.speak(u);
-  }
+  });
 }
 
 /**
@@ -57,11 +77,12 @@ export function useNarrator(scriptKey: string, script: string[] | undefined) {
   useEffect(() => {
     if (!on || !script?.length || spoken.current === scriptKey) return;
     spoken.current = scriptKey;
-    say(script, true);
+    say(script, true, moodFor(scriptKey));
   }, [on, scriptKey, script]);
 
   useEffect(() => () => {
     if (narratorSupported()) window.speechSynthesis.cancel();
+    score.stop(0.3);
   }, []);
 
   const remember = (v: boolean) => {
@@ -76,7 +97,8 @@ export function useNarrator(scriptKey: string, script: string[] | undefined) {
   const turnOn = useCallback(() => {
     if (!supported) return;
     spoken.current = scriptKey;
-    say(script?.length ? script : ["The narrator is on."], true);
+    score.unlock();
+    say(script?.length ? script : ["The narrator is on."], true, moodFor(scriptKey));
     setOn(true);
     setNeedsTap(false);
     remember(true);
@@ -84,6 +106,8 @@ export function useNarrator(scriptKey: string, script: string[] | undefined) {
 
   const turnOff = useCallback(() => {
     if (supported) window.speechSynthesis.cancel();
+    speaking++;
+    score.stop(0.8);
     setOn(false);
     setNeedsTap(false);
     remember(false);
@@ -91,8 +115,10 @@ export function useNarrator(scriptKey: string, script: string[] | undefined) {
 
   /** Must be called from a tap. Reads the current moment again. */
   const replay = useCallback(() => {
-    if (supported && script?.length) say(script, true);
-  }, [supported, script]);
+    if (!supported || !script?.length) return;
+    score.unlock();
+    say(script, true, moodFor(scriptKey));
+  }, [supported, script, scriptKey]);
 
   /** A short interjection ("one minute left") that does not cut the story off. */
   const cue = useCallback(

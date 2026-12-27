@@ -1268,7 +1268,7 @@ export function Room() {
             <span className="grow">
               <strong>{narrator.needsTap ? "Tap to bring the narrator back" : "Turn on the narrator"}</strong>
               <span className="small muted">
-                A voice tells the story and says what to do at each step. Use one phone only, volume up, silent switch off.
+                A voice, with music behind it, tells the story and says what to do at each step. Use one phone only, volume up, silent switch off.
               </span>
             </span>
           </button>
