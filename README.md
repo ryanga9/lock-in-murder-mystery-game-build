@@ -26,7 +26,7 @@ npm run lint
 npm run build
 ```
 
-Full game in six isolated mobile browsers (needs Playwright available to Node):
+Full game in isolated mobile browsers, one per player (needs Playwright available to Node; set `PLAYERS` to anything from 5 to 14):
 
 ```bash
 npm run build && npx next start -p 3100 &
@@ -45,6 +45,25 @@ BASE_URL=http://localhost:3100 PLAYERS=6 node e2e/full-game.mjs
 
 On Vercel the app refuses to run without those variables rather than fall back
 to memory, because memory is not shared between function instances.
+
+`e2e/upstash-shim.mjs` and `e2e/concurrency.mjs` exercise the Redis adapter
+against a local `redis-server` and race players across two server instances;
+see the comments at the top of each.
+
+## Known limits
+
+- One case with one fixed solution. A group can play it once.
+- A dead phone can't be skipped during Evidence, the Seal or a vote; the table
+  waits for that step's timer (90, 40 and 60 seconds). Its first card is sealed
+  automatically.
+- If the host's phone is silent for three minutes, any player may take over
+  hosting. Hosting does not pass back automatically.
+- Clients poll every 1.5 s. On the Upstash free plan (500k commands a month at
+  the time of writing; check your plan) budget roughly 5,000–15,000 commands
+  per game depending on table size.
+- Room codes are four letters and unguessable only in the casual sense. A
+  stranger who finds a lobby can take a seat (the host can remove them) but can
+  never read another player's secrets.
 
 ## How it works
 

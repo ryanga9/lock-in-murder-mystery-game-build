@@ -126,7 +126,7 @@ function ReadyButton({ view, act, busy, text }: Ctx & { text: string }) {
   const ready = view.you!.ready;
   return (
     <>
-      <button className="btn primary" disabled={busy || ready} onClick={() => act("ready")}>
+      <button className="btn primary sticky-action" disabled={busy || ready} onClick={() => act("ready")}>
         {ready ? "You're ready ✓" : text}
       </button>
       <Progress view={view} verb="ready" />
@@ -283,7 +283,9 @@ function Lobby({ view, act, busy }: Ctx) {
                   className="btn compact ghost"
                   disabled={busy}
                   aria-label={`Remove ${p.name}`}
-                  onClick={() => act("remove", { targetId: p.id })}
+                  onClick={() => {
+                    if (window.confirm(`Remove ${p.name} from the room?`)) void act("remove", { targetId: p.id });
+                  }}
                 >
                   Remove
                 </button>
@@ -318,11 +320,18 @@ function Lobby({ view, act, busy }: Ctx) {
         <Link className="btn ghost" href="/rules" target="_blank">
           How to play
         </Link>
-        {!isHost && (
-          <button className="btn ghost compact" style={{ alignSelf: "center" }} disabled={busy} onClick={() => act("remove", { targetId: view.youId })}>
-            Leave room
-          </button>
-        )}
+        <button
+          className="btn ghost compact"
+          style={{ alignSelf: "center" }}
+          disabled={busy}
+          onClick={() => {
+            if (!isHost || n === 1 || window.confirm("Leave the room? Hosting passes to the next player.")) {
+              void act("remove", { targetId: view.youId });
+            }
+          }}
+        >
+          Leave room
+        </button>
       </section>
     </div>
   );
@@ -431,7 +440,7 @@ function EvidenceStep(ctx: Ctx) {
             <p>{c.text}</p>
           </button>
         ))}
-        <button className="btn primary" disabled={busy || !pick} onClick={() => act("submit", { cardId: pick })}>
+        <button className="btn primary sticky-action" disabled={busy || !pick} onClick={() => act("submit", { cardId: pick })}>
           {pick ? "Seal this card" : "Tap a card to choose it"}
         </button>
         <button
@@ -459,6 +468,7 @@ function SealStep(ctx: Ctx) {
   const [pick, setPick] = useState<string | null>(null);
   const locked = you.sealPick !== undefined;
   const envelopes = view.envelopes ?? [];
+  const sealedCard = you.hand.find((c) => c.id === you.submission);
   const effect =
     you.team === "culprit"
       ? "Your tap BURNS that envelope. It never reaches the board. You may burn your own, or pass."
@@ -473,8 +483,19 @@ function SealStep(ctx: Ctx) {
           Everyone does this at the same moment. One of you is using their tap to burn an envelope.
         </p>
         <p className="notice small">
-          {ctx.shown ? effect : "What your tap does is on your secret card. Tap “Show my goal” above to check."}
+          {ctx.shown ? effect : "What your tap does is secret. Tap “Show my goal” above to check."}
         </p>
+        {ctx.shown && (
+          <p className="small">
+            In your envelope: <strong>{sealedCard ? sealedCard.title : "nothing (you held back)"}</strong>.
+            {locked && (
+              <>
+                {" "}
+                Your tap: <strong>{you.sealPick ? (you.sealPick === view.youId ? "your own envelope" : `${nameOf(view, you.sealPick)}'s envelope`) : "pass"}</strong>.
+              </>
+            )}
+          </p>
+        )}
       </section>
       {!locked && (
         <>
@@ -492,7 +513,7 @@ function SealStep(ctx: Ctx) {
               </button>
             );
           })}
-          <button className="btn primary" disabled={busy || !pick} onClick={() => act("seal", { targetId: pick })}>
+          <button className="btn primary sticky-action" disabled={busy || !pick} onClick={() => act("seal", { targetId: pick })}>
             {pick ? "Lock in this envelope" : "Tap an envelope to choose it"}
           </button>
           <button className="btn" disabled={busy} onClick={() => act("seal", { targetId: null })}>
@@ -547,6 +568,12 @@ function VoteStep(ctx: Ctx) {
               ? "Choose between the tied suspects only. If this ties as well, the culprit escapes."
               : "Vote in secret for one other player. Your vote locks the moment you cast it. No vote means no say."}
         </p>
+        {cast && ctx.shown && (
+          <p className="small">
+            You accused <strong>{castFor(view, cast)?.name}</strong>.
+          </p>
+        )}
+        {cast && !ctx.shown && <p className="small muted">Tap “Show my goal” above to see who you accused.</p>}
         <Progress view={view} verb="have voted" />
       </section>
       {!cast && (
@@ -565,7 +592,7 @@ function VoteStep(ctx: Ctx) {
               </button>
             );
           })}
-          <button className="btn primary" disabled={busy || !pick} onClick={() => act("vote", { targetId: pick })}>
+          <button className="btn primary sticky-action" disabled={busy || !pick} onClick={() => act("vote", { targetId: pick })}>
             {pick ? `Accuse ${castFor(view, pick)!.name}` : "Tap a suspect to choose"}
           </button>
         </>
@@ -611,7 +638,7 @@ function Reveal({ view, act, busy }: Ctx) {
     "accused-culprit": `The table accused ${label(view, r.culpritPlayerId)}. Correctly.`,
     "accused-innocent": `The table accused ${r.accusedId ? label(view, r.accusedId) : "the wrong person"}, who was innocent.`,
     "runoff-tie": "The runoff ended in a tie, so nobody was accused.",
-    "no-votes": "Nobody cast a vote, so nobody was accused.",
+    "no-votes": r.runoff ? "Nobody voted in the runoff, so nobody was accused." : "Nobody cast a vote, so nobody was accused.",
   }[r.reason];
   return (
     <div className="stack">
@@ -786,7 +813,7 @@ function Goal({ team }: { team: "investigator" | "culprit" }) {
 
 // ── Shell ─────────────────────────────────────────────────────────────────
 
-function JoinGate({ code, view, onJoined }: { code: string; view: RoomView; onJoined: (v: RoomView) => void }) {
+function JoinGate({ code, view, onJoined, wasSeated }: { code: string; view: RoomView; onJoined: (v: RoomView) => void; wasSeated: boolean }) {
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -819,6 +846,7 @@ function JoinGate({ code, view, onJoined }: { code: string; view: RoomView; onJo
       <section className="card glow stack">
         <span className="eyebrow">Room {view.code}</span>
         <h2>{view.scenario.title}</h2>
+        {wasSeated && <p className="notice">You are no longer seated in this room: you left, or the host removed you.</p>}
         {view.joinable ? (
           <form className="stack" onSubmit={go}>
             <p className="muted">
@@ -870,6 +898,7 @@ export function Room() {
   const [paused, setPaused] = useState(false);
   const [resume, setResume] = useState(0);
   const latest = useRef<RoomView | null>(null);
+  const [wasSeated, setWasSeated] = useState(false);
 
   const accept = useCallback((v: RoomView) => {
     const prev = latest.current;
@@ -880,7 +909,9 @@ export function Room() {
       setShown(false);
       window.scrollTo({ top: 0 });
       if (v.phase === "discussion") setSeenBoard(false);
+      if (v.phase === "reveal" || v.phase === "lobby") setSeenBoard(true);
     }
+    if (v.youId) setWasSeated(true);
     latest.current = v;
     // Each response's offset includes its network delay; only re-sync the
     // countdown when it has really drifted, so the timer doesn't wobble.
@@ -988,7 +1019,7 @@ export function Room() {
       </main>
     );
   }
-  if (!view.youId) return <JoinGate code={code} view={view} onJoined={accept} />;
+  if (!view.youId) return <JoinGate code={code} view={view} onJoined={accept} wasSeated={wasSeated} />;
 
   const ctx: Ctx = { view, act, busy, shown, setShown, setTab };
   const inGame = view.phase !== "lobby";
@@ -1081,7 +1112,7 @@ export function Room() {
                 <span className="muted"> · {me.role}</span>
               </div>
             </div>
-            <button
+            {view.phase !== "reveal" && <button
               className="btn ghost compact"
               style={{ width: "100%", marginTop: 10, justifyContent: "flex-start", textAlign: "left", fontWeight: 500 }}
               aria-expanded={shown}
@@ -1096,7 +1127,7 @@ export function Room() {
                   <strong>Show my goal</strong> <span className="muted">· secret, tap to reveal</span>
                 </span>
               )}
-            </button>
+            </button>}
           </section>
         )}
 

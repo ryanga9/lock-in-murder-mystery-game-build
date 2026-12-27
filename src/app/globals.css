@@ -112,7 +112,7 @@ button, input { font: inherit; color: inherit; }
 
 .tabs {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
-  background: rgba(19, 21, 24, 0.97); border-top: 1px solid var(--line);
+  background: var(--bg); border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom);
 }
 .tabs-inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
@@ -152,6 +152,9 @@ button, input { font: inherit; color: inherit; }
 .choice.on { border-color: var(--amber); background: rgba(235, 166, 63, 0.1); }
 .choice:disabled { opacity: 0.5; cursor: not-allowed; }
 .choice .name { font-weight: 650; }
+.name { overflow-wrap: anywhere; min-width: 0; }
+/* Keeps the confirm button in reach on long lists (a 14-player vote). */
+.sticky-action { position: sticky; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 4; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); }
 
 .evidence { border-radius: 14px; border: 1px solid var(--line); background: #fbf3e2; color: #2a2013; padding: 14px; }
 .evidence .kind { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; color: #8a5a17; }
