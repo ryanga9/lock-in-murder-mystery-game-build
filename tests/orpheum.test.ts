@@ -24,7 +24,7 @@ test("host can switch the case in the lobby; nobody else can, and not mid-round"
   assert.equal(r.scenarioId, "orpheum");
 });
 
-for (const s of [getScenario("orpheum"), getScenario("aurora")]) {
+for (const s of [getScenario("orpheum"), getScenario("aurora"), getScenario("starlight")]) {
 for (const n of [5, 9, 14]) {
   test(`${s.id} @${n}: before the reveal no view carries the solution or another player's secrets`, () => {
     const r = room(n);

@@ -65,6 +65,21 @@ const LOOKS: Record<string, Look> = {
   crowe: { bg: ["#2f4a2a", "#121b10"], skin: "#7a4a30", hair: "short", hairColor: "#cfcfcf", outfit: "turtleneck", cloth: "#17151c", accent: "#f4efe4", props: ["glasses"] },
   lind: { bg: ["#1f4d4a", "#0e1a19"], skin: "#e8bf9a", hair: "sweep", hairColor: "#17120f", outfit: "coat", cloth: "#e9e4d8", accent: "#a32828", props: ["stethoscope", "halfmoon"] },
   hooke: { bg: ["#3b3f52", "#14151c"], skin: "#d9a57c", hair: "slick", hairColor: "#2b211a", outfit: "suit", cloth: "#1f2330", accent: "#2f9e5b", props: ["shades", "tie", "square"] },
+  // Fireworks at Starlight Pier
+  leo: { bg: ["#4a1c3a", "#170b13"], skin: "#d9a57c", hair: "slick", hairColor: "#17120f", outfit: "tux", cloth: "#f4efe4", accent: "#17151c", props: ["bowtie", "moustache"] },
+  dolly: { bg: ["#6b2a4a", "#1d0f17"], skin: "#f3d3b8", hair: "curly", hairColor: "#c2571f", outfit: "chef", cloth: "#f4a7c0", accent: "#f4efe4", props: ["hairflower"] },
+  rex: { bg: ["#6b3a12", "#1c1208"], skin: "#c98f68", hair: "tousled", hairColor: "#2b1c14", outfit: "turtleneck", cloth: "#d7263d", accent: "#f2d16b", props: [] },
+  mabel: { bg: ["#3b3f52", "#14151c"], skin: "#ecd0b6", hair: "bun", hairColor: "#8d8d8d", hat: "visor", hatColor: "#2f7d57", outfit: "vest", cloth: "#4a4e57", accent: "#e8c46a", props: ["glasses"] },
+  sparks: { bg: ["#1d3557", "#0f1622"], skin: "#f0b898", hair: "short", hairColor: "#9a4a22", hat: "flatcap", hatColor: "#3a3f4a", outfit: "overalls", cloth: "#2b3a67", accent: "#b9741a", props: ["pencil", "key"] },
+  ivy: { bg: ["#2a2a4f", "#0e0e1a"], skin: "#8a5a3c", hair: "bob", hairColor: "#17120f", outfit: "shawl", cloth: "#c9c9d6", accent: "#d7263d", props: ["hairflower"] },
+  bland: { bg: ["#2f3a2a", "#11150f"], skin: "#e3b693", hair: "short", hairColor: "#dcdcdc", hat: "captain", hatColor: "#23291f", outfit: "peacoat", cloth: "#2a3326", accent: "#e8c46a", props: ["beard", "key"] },
+  kitty: { bg: ["#14504f", "#0c1b1b"], skin: "#f2d2b6", hair: "bob", hairColor: "#d9b24a", outfit: "coat", cloth: "#1f8a86", accent: "#f2d16b", props: [] },
+  flint: { bg: ["#4d2020", "#180c0c"], skin: "#d6a27d", hair: "bald", hairColor: "#3b2a1e", outfit: "suit", cloth: "#6b5a2a", accent: "#a32828", props: ["shades", "tie", "moustache"] },
+  holt: { bg: ["#1f3d4d", "#0c161c"], skin: "#b98360", hair: "short", hairColor: "#e8e8e8", hat: "captain", hatColor: "#1b2c4a", outfit: "turtleneck", cloth: "#e9e4d8", accent: "#e8c46a", props: ["beard", "pipe"] },
+  queenie: { bg: ["#5a4a12", "#1a160a"], skin: "#f0c8a4", hair: "curly", hairColor: "#e3e3e3", outfit: "chef", cloth: "#f4efe4", accent: "#8c1d40", props: ["halfmoon"] },
+  swann: { bg: ["#3a2a52", "#15101d"], skin: "#f1cfae", hair: "sidepart", hairColor: "#6b4a2e", outfit: "vest", cloth: "#7b6a45", accent: "#eba63f", props: ["glasses", "bowtie", "camera"] },
+  thorne: { bg: ["#44203a", "#150a12"], skin: "#e8bf9a", hair: "bun", hairColor: "#5a3a2a", outfit: "suit", cloth: "#5b2a5a", accent: "#e8c46a", props: ["halfmoon", "square", "hairflower"] },
+  toby: { bg: ["#1f4a4c", "#101c1d"], skin: "#7a4a30", hair: "short", hairColor: "#17120f", outfit: "tux", cloth: "#f4efe4", accent: "#17151c", props: ["bowtie"] },
 };
 
 export const PORTRAIT_IDS = Object.keys(LOOKS);

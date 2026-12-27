@@ -4,7 +4,7 @@
 
 An original social-deduction murder mystery for 5–14 people in one room. Talk
 happens out loud; phones deliver each player's character, secret and evidence.
-A round takes 15–20 minutes (nearer 25 with a full table of 14). Three cases ship: **The Last Toast at Blackwood Lodge**, **Curtain Down at the Orpheum** and **Last Stop on the Aurora Express**. The host picks one in the lobby.
+A round takes 15–20 minutes (nearer 25 with a full table of 14). Four cases ship: **The Last Toast at Blackwood Lodge**, **Curtain Down at the Orpheum**, **Last Stop on the Aurora Express** and **Fireworks at Starlight Pier**. The host picks one in the lobby.
 
 Rules as shipped are at `/rules` (source: `src/app/rules/page.tsx`).
 
