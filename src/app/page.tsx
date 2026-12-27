@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LodgeArt } from "@/components/Art";
+import { StormHero } from "@/components/StormHero";
 import { Landing } from "@/components/Landing";
 import { Portrait } from "@/components/Portrait";
 import { listScenarios } from "@/game/scenarios";
@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <main className="wrap stack">
       <header className="hero">
-        <LodgeArt />
+        <StormHero />
         <h1 className="wordmark">
           Lock<span>-</span>in
         </h1>
