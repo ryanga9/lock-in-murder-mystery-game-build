@@ -186,3 +186,78 @@ button, input { font: inherit; color: inherit; }
 .toast { position: fixed; left: 16px; right: 16px; bottom: 84px; z-index: 9; margin: 0 auto; max-width: 488px; background: #3a1f17; border: 1px solid var(--danger); color: #ffd9cf; padding: 12px 14px; border-radius: 12px; }
 hr.rule { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
 ol.rules { padding-left: 1.2em; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+
+/* ── Polish: portraits, motion, storm ─────────────────────────────────── */
+.portrait { flex: none; display: block; border-radius: 14%; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45); }
+@keyframes puff { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px); } }
+.pipe-smoke { animation: puff 3.2s ease-in-out infinite; }
+@keyframes pop { 0% { transform: scale(0.6) rotate(-8deg); } 70% { transform: scale(1.06) rotate(2deg); } 100% { transform: none; } }
+.portrait.pop { animation: pop 0.6s ease-out both; }
+
+.cast-strip { display: flex; gap: 12px; overflow-x: auto; padding: 6px 2px 12px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.cast-chip { flex: none; width: 96px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; scroll-snap-align: start; font-size: 0.82rem; line-height: 1.2; }
+.cast-chip strong { margin-top: 6px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.roster li, .choice, .stack > .evidence, .stack > .card.inset { animation: rise 0.38s ease-out both; }
+.roster li:nth-child(2), .choice:nth-of-type(2), .stack > .evidence:nth-of-type(2), .stack > .card.inset:nth-of-type(2) { animation-delay: 0.05s; }
+.roster li:nth-child(3), .choice:nth-of-type(3), .stack > .evidence:nth-of-type(3), .stack > .card.inset:nth-of-type(3) { animation-delay: 0.1s; }
+.roster li:nth-child(4), .choice:nth-of-type(4), .stack > .evidence:nth-of-type(4), .stack > .card.inset:nth-of-type(4) { animation-delay: 0.15s; }
+.roster li:nth-child(5), .choice:nth-of-type(5), .stack > .evidence:nth-of-type(5), .stack > .card.inset:nth-of-type(5) { animation-delay: 0.2s; }
+.roster li:nth-child(n + 6), .choice:nth-of-type(n + 6), .stack > .evidence:nth-of-type(n + 6), .stack > .card.inset:nth-of-type(n + 6) { animation-delay: 0.25s; }
+
+.evidence { position: relative; background: linear-gradient(180deg, #fdf6e6, #f6ead2); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35); }
+.evidence::before { content: ""; position: absolute; top: -7px; left: 50%; width: 54px; height: 16px; transform: translateX(-50%) rotate(-2deg); background: rgba(235, 166, 63, 0.55); border-radius: 2px; }
+.stack > .evidence:nth-of-type(odd) { rotate: -0.6deg; }
+.stack > .evidence:nth-of-type(even) { rotate: 0.5deg; }
+.evidence.pick { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.evidence.pick.on { transform: scale(1.02); rotate: 0deg; }
+
+.choice { transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease; }
+.choice:active { transform: scale(0.985); }
+.choice.on { box-shadow: 0 0 0 3px rgba(235, 166, 63, 0.18); }
+.btn.primary { box-shadow: 0 6px 18px rgba(235, 166, 63, 0.22); }
+.btn.primary:not(:disabled):hover { filter: brightness(1.06); }
+
+@keyframes tick { 50% { transform: scale(1.12); } }
+.timer.low { animation: tick 1s ease-in-out infinite; }
+@keyframes ember { 0%, 100% { box-shadow: 0 0 0 rgba(224, 122, 95, 0); } 50% { box-shadow: 0 0 22px rgba(224, 122, 95, 0.45); } }
+.burned { animation: ember 2.4s ease-in-out infinite; }
+.burned::before { content: "🔥 "; }
+
+.cover { position: relative; overflow: hidden; }
+.cover-lock { color: var(--amber); display: block; animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-5px); } }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(235, 166, 63, 0.14) 50%, transparent 65%); transform: translateX(-100%); animation: sheen 3.2s ease-in-out infinite; }
+@keyframes sheen { 60%, 100% { transform: translateX(100%); } }
+
+.splash { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(10, 11, 13, 0.72); pointer-events: none; }
+.splash-card { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 26px 30px; margin: 0 20px; border-radius: 20px; background: var(--panel); border: 1px solid var(--amber-deep); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); }
+.splash-title { font-family: var(--serif); font-size: 2.4rem; line-height: 1.05; color: var(--amber); }
+
+.curtain { position: fixed; inset: 0; z-index: 30; width: 100%; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; color: var(--text);
+  background: radial-gradient(90% 60% at 50% 40%, #3a2a12 0%, #0b0c0e 70%); }
+.curtain-line { font-family: var(--serif); font-size: 1.5rem; min-height: 1.4em; }
+.curtain-name { font-family: var(--serif); font-size: 2.1rem; line-height: 1.1; display: flex; flex-direction: column; gap: 4px; }
+.curtain-verdict { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; padding: 6px 18px; border-radius: 999px; border: 2px solid currentColor; rotate: -4deg; }
+.curtain-verdict.ok { color: var(--ok); }
+.curtain-verdict.bad { color: var(--danger); }
+
+.banner h1 { animation: pop 0.6s ease-out both; }
+
+/* Landing */
+@keyframes lightning { 0%, 91%, 100% { opacity: 0; } 92% { opacity: 0.85; } 93% { opacity: 0.1; } 94.5% { opacity: 0.6; } 96% { opacity: 0; } }
+.lightning { animation: lightning 7s linear infinite; }
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee-track { display: flex; gap: 14px; width: max-content; animation: marquee 38s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee .cast-chip { width: 92px; }
+.steps i { transition: background 0.4s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .roster li, .choice, .stack > .evidence, .stack > .card.inset, .portrait.pop, .banner h1 { animation: none; }
+  .pipe-smoke, .timer.low, .burned, .cover-lock, .cover::after, .lightning, .marquee-track { animation: none; }
+  .marquee { overflow-x: auto; }
+}
+
+html, body { overflow-x: clip; }

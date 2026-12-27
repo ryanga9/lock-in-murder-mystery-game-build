@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import type { CardView, CastView, Phase, RoomView } from "@/game/types";
 import { ApiError, api, saveName, savedName, sessionIsPersistent } from "@/lib/client";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Seal } from "./Art";
+import { Portrait } from "./Portrait";
 
 const POLL_MS = 1500;
 /** Nothing is on a clock in the lobby or at the reveal, so poll gently there. */
@@ -25,6 +27,16 @@ const phaseName = (p: Phase) =>
   p === "lobby" ? "Lobby" : p === "runoff" ? "Runoff vote" : PHASES.find((x) => x.id === p)!.name;
 
 const KIND_LABEL = { object: "Physical evidence", record: "Document", witness: "Witness account" } as const;
+
+const PHASE_HINT: Partial<Record<Phase, string>> = {
+  briefing: "Read the case, then your secret card.",
+  interviews: "Phones down. Start talking.",
+  evidence: "Seal one card for the board.",
+  seal: "Tap an envelope, or pass.",
+  discussion: "The board is open. Agree on a suspect.",
+  vote: "Time to accuse someone.",
+  runoff: "It's a tie. Vote again.",
+};
 
 type Tab = "now" | "card" | "case" | "board";
 type Act = (type: string, extra?: Record<string, unknown>) => Promise<void>;
@@ -139,18 +151,28 @@ function Cover({ ctx, title, children }: { ctx: Ctx; title: string; children: Re
   if (!ctx.shown) {
     return (
       <button className="cover" onClick={() => ctx.setShown(true)}>
+        <span className="cover-lock" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44">
+            <path d="M32 10a11 11 0 0 0-6 20.2L22 52h20l-4-21.8A11 11 0 0 0 32 10z" fill="currentColor" />
+          </svg>
+        </span>
         <span className="big">{title}</span>
         <span className="muted small">Tap to reveal. Keep your screen to yourself.</span>
       </button>
     );
   }
   return (
-    <div className="stack">
+    <motion.div
+      className="stack"
+      initial={{ opacity: 0, scale: 0.94, y: -12 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ type: "spring", stiffness: 240, damping: 20 }}
+    >
       {children}
       <button className="btn ghost compact" style={{ alignSelf: "center" }} onClick={() => ctx.setShown(false)}>
         Hide my secrets
       </button>
-    </div>
+    </motion.div>
   );
 }
 
@@ -160,7 +182,7 @@ function Statements({ view }: { view: RoomView }) {
       {view.caseFile!.cast.map((c) => (
         <div key={c.characterId} className="card inset">
           <div className="identity">
-            <Seal sigil={c.sigil} small />
+            <Portrait id={c.characterId} size={46} />
             <div className="grow">
               <strong>{c.name}</strong>
               <div className="small muted">
@@ -346,6 +368,24 @@ function Briefing(ctx: Ctx) {
         <span className="eyebrow">Right now</span>
         <h2>Read the case, then your secret card.</h2>
         <p className="muted">Read quietly. When you know who you are and what you&rsquo;re hiding, tap Ready.</p>
+      </section>
+      <section className="stack">
+        <span className="eyebrow">Tonight&rsquo;s suspects</span>
+        <div className="cast-strip">
+          {file.cast.map((c, i) => (
+            <motion.div
+              key={c.characterId}
+              className="cast-chip"
+              initial={{ opacity: 0, y: 18, rotate: i % 2 ? 3 : -3 }}
+              animate={{ opacity: 1, y: 0, rotate: 0 }}
+              transition={{ delay: 0.15 + i * 0.07, type: "spring", stiffness: 220, damping: 18 }}
+            >
+              <Portrait id={c.characterId} size={72} />
+              <strong>{c.name}</strong>
+              <span className="small muted">{c.playerId === view.youId ? "you" : nameOf(view, c.playerId)}</span>
+            </motion.div>
+          ))}
+        </div>
       </section>
       <section className="card stack">
         <span className="eyebrow">{view.scenario.title}</span>
@@ -582,7 +622,7 @@ function VoteStep(ctx: Ctx) {
             const c = castFor(view, p.id)!;
             return (
               <button key={p.id} className={`choice${pick === p.id ? " on" : ""}`} aria-pressed={pick === p.id} onClick={() => setPick(p.id)}>
-                <Seal sigil={c.sigil} small />
+                <Portrait id={c.characterId} size={42} />
                 <span className="grow">
                   <span className="name">{c.name}</span>
                   <span className="small muted" style={{ display: "block" }}>
@@ -651,7 +691,7 @@ function Reveal({ view, act, busy }: Ctx) {
       <section className="card glow stack">
         <span className="eyebrow">The culprit</span>
         <div className="identity">
-          <Seal sigil={culprit.sigil} />
+          <Portrait id={culprit.characterId} size={92} className="pop" />
           <div>
             <h2>{culprit.name}</h2>
             <div className="muted">played by {nameOf(view, r.culpritPlayerId)}</div>
@@ -708,7 +748,7 @@ function Reveal({ view, act, busy }: Ctx) {
           return (
             <div key={c.characterId} className="card inset stack">
               <div className="identity">
-                <Seal sigil={who.sigil} small />
+                <Portrait id={who.characterId} size={42} />
                 <div>
                   <strong>{who.name}</strong>
                   <div className="small muted">played by {nameOf(view, who.playerId)}</div>
@@ -753,7 +793,7 @@ function SecretCard({ ctx }: { ctx: Ctx }) {
     <div className="stack">
       <div className="card stack">
         <div className="identity">
-          <Seal sigil={me.sigil} />
+          <Portrait id={me.characterId} size={84} />
           <div>
             <span className="eyebrow">You are</span>
             <h2>{me.name}</h2>
@@ -808,6 +848,72 @@ function Goal({ team }: { team: "investigator" | "culprit" }) {
     <>Get away with it. You win if the table accuses anyone but you, or nobody at all.</>
   ) : (
     <>Find the culprit. You and the other investigators win together if the table accuses the right player.</>
+  );
+}
+
+/** The drum-roll before the reveal page: who was accused, then who really did it. */
+function RevealCurtain({ view, onDone }: { view: RoomView; onDone: () => void }) {
+  const r = view.reveal!;
+  const culprit = castFor(view, r.culpritPlayerId)!;
+  const accused = r.accusedId ? castFor(view, r.accusedId) : undefined;
+  const caught = r.outcome === "investigators";
+  return (
+    <motion.button
+      className="curtain"
+      onClick={onDone}
+      aria-label="Skip to the full reveal"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, transition: { duration: 0.5 } }}
+    >
+      <motion.span className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
+        The table has spoken
+      </motion.span>
+      <motion.span
+        className="curtain-line"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.6 }}
+      >
+        {accused ? <>You accused {accused.name}.</> : <>Nobody was accused.</>}
+      </motion.span>
+      <motion.span
+        className="curtain-line muted"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: [0, 1, 1, 0] }}
+        transition={{ delay: 1.5, duration: 1.6, times: [0, 0.2, 0.8, 1] }}
+      >
+        But who really dosed the glass&hellip;?
+      </motion.span>
+      <motion.span
+        className="curtain-face"
+        initial={{ opacity: 0, scale: 0.2, rotate: -25 }}
+        animate={{ opacity: 1, scale: 1, rotate: 0 }}
+        transition={{ delay: 3.1, type: "spring", stiffness: 180, damping: 12 }}
+      >
+        <Portrait id={culprit.characterId} size={150} />
+      </motion.span>
+      <motion.span
+        className="curtain-name"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 3.6 }}
+      >
+        {culprit.name}
+        <span className="muted small"> played by {nameOf(view, r.culpritPlayerId)}</span>
+      </motion.span>
+      <motion.span
+        className={`curtain-verdict ${caught ? "ok" : "bad"}`}
+        initial={{ opacity: 0, scale: 0.6 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 4.3, type: "spring", stiffness: 300, damping: 14 }}
+      >
+        {caught ? "Caught." : "Got away with it."}
+      </motion.span>
+      <motion.span className="small muted" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 5 }}>
+        Tap for the full story
+      </motion.span>
+    </motion.button>
   );
 }
 
@@ -899,6 +1005,8 @@ export function Room() {
   const [resume, setResume] = useState(0);
   const latest = useRef<RoomView | null>(null);
   const [wasSeated, setWasSeated] = useState(false);
+  const [splash, setSplash] = useState<Phase | null>(null);
+  const [curtain, setCurtain] = useState(false);
 
   const accept = useCallback((v: RoomView) => {
     const prev = latest.current;
@@ -910,6 +1018,8 @@ export function Room() {
       window.scrollTo({ top: 0 });
       if (v.phase === "discussion") setSeenBoard(false);
       if (v.phase === "reveal" || v.phase === "lobby") setSeenBoard(true);
+      if (v.phase === "reveal") setCurtain(true);
+      else if (v.phase !== "lobby") setSplash(v.phase);
     }
     if (v.youId) setWasSeated(true);
     latest.current = v;
@@ -972,6 +1082,18 @@ export function Room() {
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, [code, accept, resume]);
+
+  useEffect(() => {
+    if (!splash) return;
+    const t = setTimeout(() => setSplash(null), 1700);
+    return () => clearTimeout(t);
+  }, [splash]);
+
+  useEffect(() => {
+    if (!curtain) return;
+    const t = setTimeout(() => setCurtain(false), 6500);
+    return () => clearTimeout(t);
+  }, [curtain]);
 
   useEffect(() => {
     if (!toast) return;
@@ -1056,7 +1178,33 @@ export function Room() {
   }
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <AnimatePresence>
+        {splash && view.phase === splash && (
+          <motion.div
+            key={splash}
+            className="splash"
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <motion.div
+              className="splash-card"
+              initial={{ scale: 0.7, y: 30, rotate: -4 }}
+              animate={{ scale: 1, y: 0, rotate: 0 }}
+              exit={{ scale: 1.1, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 260, damping: 18 }}
+            >
+              <span className="eyebrow">Next</span>
+              <span className="splash-title">{phaseName(splash)}</span>
+              <span className="muted">{PHASE_HINT[splash]}</span>
+            </motion.div>
+          </motion.div>
+        )}
+        {curtain && view.reveal && <RevealCurtain key="curtain" view={view} onDone={() => setCurtain(false)} />}
+      </AnimatePresence>
       <header className="topbar">
         <div className="topbar-inner">
           <div className="grow">
@@ -1105,7 +1253,7 @@ export function Room() {
         {inGame && me && (
           <section className="card inset">
             <div className="identity">
-              <Seal sigil={me.sigil} />
+              <Portrait id={me.characterId} size={48} />
               <div className="grow">
                 <div className="small muted">You are</div>
                 <strong>{me.name}</strong>
@@ -1131,6 +1279,13 @@ export function Room() {
           </section>
         )}
 
+        <motion.div
+          key={`${tab}:${view.phase}`}
+          className="stack"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
+        >
         {tab === "now" && now}
         {tab === "card" && inGame && <SecretCard ctx={ctx} />}
         {tab === "case" && inGame && (
@@ -1175,6 +1330,7 @@ export function Room() {
             <Board view={view} />
           </div>
         )}
+        </motion.div>
       </main>
 
       {toast && (
@@ -1215,6 +1371,6 @@ export function Room() {
           </div>
         </nav>
       )}
-    </>
+    </MotionConfig>
   );
 }

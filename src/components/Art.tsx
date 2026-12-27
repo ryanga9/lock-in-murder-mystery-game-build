@@ -19,6 +19,10 @@ export function LodgeArt() {
         </radialGradient>
       </defs>
       <rect width="400" height="220" fill="url(#sky)" />
+      <g className="lightning" opacity="0">
+        <rect width="400" height="220" fill="#cfd9ea" opacity="0.35" />
+        <path d="M300 0 L286 44 L298 46 L278 92 L290 60 L279 58 L292 0Z" fill="#f4f7ff" />
+      </g>
       <path d="M0 150 L70 70 L120 120 L190 40 L260 115 L310 80 L400 150 V220 H0Z" fill="#1b1d21" />
       <path d="M0 175 L60 130 L130 165 L200 120 L290 170 L400 135 V220 H0Z" fill="#17191c" />
       {[20, 48, 330, 356, 378].map((x, i) => (

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { MotionConfig, motion } from "motion/react";
 import { ApiError, api, saveName, savedName } from "@/lib/client";
 
 export function Landing() {
@@ -34,19 +35,41 @@ export function Landing() {
 
   if (mode === "menu") {
     return (
-      <div className="stack">
-        <button className="btn primary" onClick={() => setMode("host")}>
-          Host a Game
-        </button>
-        <button className="btn" onClick={() => setMode("join")}>
-          Join a Game
-        </button>
-      </div>
+      <MotionConfig reducedMotion="user">
+        <div className="stack">
+          <motion.button
+            className="btn primary"
+            onClick={() => setMode("host")}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15, type: "spring", stiffness: 240, damping: 20 }}
+            whileTap={{ scale: 0.97 }}
+          >
+            Host a Game
+          </motion.button>
+          <motion.button
+            className="btn"
+            onClick={() => setMode("join")}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.25, type: "spring", stiffness: 240, damping: 20 }}
+            whileTap={{ scale: 0.97 }}
+          >
+            Join a Game
+          </motion.button>
+        </div>
+      </MotionConfig>
     );
   }
 
   return (
-    <form className="card glow stack" onSubmit={go}>
+    <motion.form
+      className="card glow stack"
+      onSubmit={go}
+      initial={{ opacity: 0, scale: 0.96, y: 10 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ type: "spring", stiffness: 260, damping: 22 }}
+    >
       <h2>{mode === "host" ? "Host a game" : "Join a game"}</h2>
       {mode === "join" && (
         <div className="field">
@@ -90,6 +113,6 @@ export function Landing() {
         Back
       </button>
       {mode === "host" && <p className="small muted">You&rsquo;ll play too. The app deals your secret card like everyone else&rsquo;s.</p>}
-    </form>
+    </motion.form>
   );
 }
